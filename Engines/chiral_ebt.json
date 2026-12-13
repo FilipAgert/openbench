@@ -1,0 +1,37 @@
+"private"  : false,
+"nps"      : 750000,
+"base"     : "master",
+"source"   : "https://github.com/FilipAgert/chessbot_cpp",
+
+"bounds"   : "[0.00, 5.00]",
+"book"     : "Pohl.epd",
+"win_adj"  : "movecount=3 score=500",
+"draw_adj" : "movenumber=40 movecount=8 score=10",
+"build" : {
+    "path"      : "",
+    "compilers" : ["clang++", "gcc"],
+    "cpuflags"  : [],
+    "systems"   : ["Linux"]
+},
+"tunemodes" : {
+
+    "STC" : {
+        "options"       : "Threads=1 Hash=16 Minimal=true",
+        "timecontrol"   : "10.0+0.10"
+    },
+
+    "MTC" : {
+        "options"       : "Threads=1 Hash=32 Minimal=true",
+        "timecontrol"   : "30.0+0.30"
+    },
+
+    "LTC" : {
+        "options"       : "Threads=1 Hash=64 Minimal=true",
+        "timecontrol"   : "60.0+0.60"
+    },
+
+    "VLTC" : {
+        "options"       : "Threads=1 Hash=128 Minimal=true",
+        "timecontrol"   : "180.0+1.80"
+    }
+}
