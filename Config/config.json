@@ -15,12 +15,10 @@
     "use_x_accel_redirect"  : false,
     "x_accel_redirect_root" : "/x-accel-media/",
 
-    "engines":{
-        "chiral_ebt"
-    },
+    "engines":["chiral_ebt"],
 
-    "books":{
+    "books":[
         "3moves.json"
-    }
+    ]
 
 }
