@@ -1,3 +1,4 @@
+{
 "private"  : false,
 "nps"      : 750000,
 "source"   : "https://github.com/FilipAgert/chessbot_cpp",
@@ -52,4 +53,5 @@
         "both_options"      : "Threads=1 Hash=16",
         "both_time_control" : "N=40000"
     }
+}
 }
