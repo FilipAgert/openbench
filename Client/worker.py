@@ -19,16 +19,13 @@
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 import argparse
-import cpuinfo
 import importlib
 import json
 import multiprocessing
 import os
 import platform
-import psutil
 import queue
 import re
-import requests
 import shlex
 import shutil
 import subprocess
@@ -39,26 +36,27 @@ import time
 import traceback
 import uuid
 import zipfile
-
-from subprocess import PIPE, Popen, call, STDOUT
-from itertools import combinations_with_replacement
 from concurrent.futures import ThreadPoolExecutor
+from itertools import combinations_with_replacement
+from subprocess import PIPE, STDOUT, Popen, call
+
+import bench
+import cpuinfo
+import genfens
+import isa_detector
+import pgn_util
+import psutil
+import requests
+import uarch_detector
+import utils
+from client import BadVersionException, try_forever, url_join
 
 ## Local imports must only use "import x", never "from x import ..."
 ## Local imports must also be done in reload_local_imports()
 
-import bench
-import genfens
-import isa_detector
-import pgn_util
-import uarch_detector
-import utils
 
 ## Local imports from client are an exception
 
-from client import BadVersionException
-from client import url_join
-from client import try_forever
 
 ## Basic configuration of the Client. These timeouts can be changed at will
 
@@ -1012,7 +1010,7 @@ def build_fastchess_in_dir(config, runner_dir):
     print ('> Using C++ compiler %s...' % config.cxx_comp)
 
     # Execute the build, using our C++ compiler, and record any output
-    make_cmd    = ['make', '-j', 'CXX=%s' % config.cxx_comp]
+    make_cmd    = ['make', '-j1', 'CXX=%s' % config.cxx_comp]
     process     = subprocess.Popen(make_cmd, cwd=runner_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     comp_output = process.communicate()[0].decode('utf-8')
 
