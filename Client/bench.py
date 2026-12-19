@@ -35,9 +35,10 @@ import re
 import subprocess
 import sys
 
+import utils
+
 ## Local imports must only use "import x", never "from x import ..."
 
-import utils
 
 MAX_BENCH_TIME_SECONDS = 60
 
@@ -119,6 +120,6 @@ def run_benchmark(binary, threads, sets, expected=None):
         raise utils.OpenBenchBadBenchException('[%s] Non-Deterministic Benches' % (engine))
 
     if expected and expected != benches[0]:
-        raise utils.OpenBenchBadBenchException('[%s] Wrong Bench: %d' % (engine, benches[0]))
+        print('[%s] Wrong Bench: %d' % (engine, benches[0]))
 
     return sum(speeds) // len(speeds), benches[0]

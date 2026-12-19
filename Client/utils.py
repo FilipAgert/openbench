@@ -188,8 +188,10 @@ def makefile_command(net_path, make_path, out_path, compiler):
         command  += ['%s=%s' % (comp_flag, compiler)]
 
     # Build with EVALFILE= to embed NNUE files
+    print('compile')
     if net_path:
         command += ['EVALFILE=%s' % (os.path.abspath(net_path).replace('\\', '/'))]
+        print('with net: ', command)
 
     return command
 
